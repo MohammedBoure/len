@@ -6,16 +6,16 @@ class ProjectLensConfig:
     def __init__(self):
         self.search_path: str = "./"  # Default to current directory
         self.excluded: List[str] = [
-            ".git", ".venv", "__pycache__",
-            ".pytest_cache", "ProjectLens"  # Exclude ProjectLens package
+            ".git", ".venv", "__pycache__","venv","project_snapshots",
+            ".pytest_cache", "ProjectLens"  
         ]
         self.included_extensions: List[str] = [  # Extensions to analyze
             ".py", ".js", ".ts", ".java", ".cpp", ".c", ".cs", ".go", ".rb",
             ".html", ".css", ".md", ".txt"
         ]
-        self.show_file_stats: bool = True
+        self.show_file_stats: bool = False
         self.show_extended_stats: bool = False  # Control extended stats display
-        self.save_to_file: bool = True
+        self.save_to_file: bool = False
         self.snapshot_folder: str = "project_snapshots"
         self.timestamp: str = datetime.now().strftime('%Y-%m-%d_%H%M%S')
         self.output_filename: str = f"{self.timestamp}.md"
