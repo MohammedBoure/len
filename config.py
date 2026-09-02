@@ -38,13 +38,9 @@ class ProjectLensConfig:
         # File extensions to analyze
         self.included_extensions: List[str] = list(DEFAULT_INCLUDED_EXTENSIONS)
         
-        # Display and report options
+        # Display options
         self.show_file_stats: bool = False
         self.show_extended_stats: bool = False
-        self.save_to_file: bool = False
-        self.snapshot_folder: str = "project_snapshots"
-        self.timestamp: str = datetime.now().strftime('%Y-%m-%d_%H%M%S')
-        self.output_filename: str = f"{self.timestamp}.md"
 
         self.load_config()
 
@@ -135,9 +131,3 @@ class ProjectLensConfig:
     def excluded(self) -> List[str]:
         """Backward compatibility property returning combined blocked list."""
         return self.blocked_folders + self.blocked_files
-
-    def get_output_filepath(self) -> str:
-        """Get the full path for the output file."""
-        if self.save_to_file:
-            return f"{self.snapshot_folder}/{self.output_filename}"
-        return self.output_filename

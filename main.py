@@ -9,7 +9,6 @@ if package_dir not in sys.path:
 from config import ProjectLensConfig
 from directory_scanner import DirectoryScanner, Colors
 from stats_collector import StatsCollector
-from report_generator import ReportGenerator
 from file_utils import FileUtils
 from clipboard import copy_to_clipboard
 from cli import parse_arguments
@@ -95,7 +94,6 @@ def main():
     config.copy_to_clipboard = args.copy
     config.show_file_stats = args.show_stats
     config.show_extended_stats = args.show_extended_stats
-    config.save_to_file = args.save_report
     if args.extensions:
         config.included_extensions = [ext.strip() for ext in args.extensions.split(",") if ext.strip()]
 
@@ -109,7 +107,6 @@ def main():
 
     stats_collector = StatsCollector()
     scanner = DirectoryScanner(config, stats_collector)
-    report_generator = ReportGenerator(config, stats_collector)
 
     # Print header
     root_basename = os.path.basename(config.search_path) or config.search_path
@@ -203,10 +200,6 @@ def main():
             print(f"\n{colors.GREEN}📋 Tree successfully copied to clipboard!{colors.RESET}")
         else:
             print(f"\n{colors.YELLOW}⚠️  Could not access clipboard automatically.{colors.RESET}")
-
-    # Save report if requested
-    if config.save_to_file:
-        report_generator.save_report(config.search_path, output_lines)
 
 if __name__ == "__main__":
     main()

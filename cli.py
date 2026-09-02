@@ -93,7 +93,7 @@ def create_parser() -> argparse.ArgumentParser:
         help="Display all currently blocked files and folders"
     )
 
-    # Statistics & Report Options
+    # Statistics Options
     parser.add_argument(
         "-s", "--show-stats",
         action="store_true",
@@ -105,12 +105,6 @@ def create_parser() -> argparse.ArgumentParser:
         action="store_true",
         default=False,
         help="Show extended statistics (test coverage, documentation, largest files)"
-    )
-    parser.add_argument(
-        "--save-report",
-        action="store_true",
-        default=False,
-        help="Save report to a Markdown file in snapshot folder"
     )
     parser.add_argument(
         "--extensions",

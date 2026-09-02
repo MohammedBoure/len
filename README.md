@@ -101,16 +101,13 @@ len 3 -c
 len ./src 2 -c
 ```
 
-### 5. File Statistics & Reports
+### 5. File & Project Statistics
 ```bash
 # Show file lines and sizes inline
 len -s
 
 # Show extended stats (test/documentation coverage, top largest files)
 len -s -e
-
-# Save Markdown report to project_snapshots/
-len --save-report
 ```
 
 ---
@@ -119,7 +116,7 @@ len --save-report
 
 | Option / Flag | Alias | Description |
 | :--- | :--- | :--- |
-| `[PATH]` | | Project directory path (defaults to `.`) |
+| `[PATH]` | | Project directory path (defaults to current directory `.`) |
 | `[DEPTH]` | `-d`, `--depth` | Maximum directory traversal depth (e.g., `1`, `2`, `3`) |
 | `-c` | `--copy` | Copy output tree to system clipboard |
 | `-f <pattern>` | `--add-file` | Add file name or pattern to blocklist |
@@ -129,7 +126,6 @@ len --save-report
 | `-l` | `--list-blocked` | Display current blocklist rules |
 | `-s` | `--show-stats` | Show file lines and sizes inline |
 | `-e` | `--show-extended-stats` | Show extended code statistics |
-| `--save-report` | | Save report as Markdown file in `project_snapshots/` |
 | `-h` | `--help` | Display help and usage manual |
 
 ---
@@ -148,7 +144,6 @@ This repository is structured modularly to allow easy maintenance, testing, and 
 | [`file_utils.py`](file:///D:/git/len/file_utils.py) | File helper functions for size formatting, line counting, docstrings, and test file detection. |
 | [`main.py`](file:///D:/git/len/main.py) | Main application entry point orchestrating CLI options, scanning, clipboard, and outputs. |
 | [`__main__.py`](file:///D:/git/len/__main__.py) | Module execution entry point enabling `python -m len` / `python -m ProjectLens`. |
-| [`report_generator.py`](file:///D:/git/len/report_generator.py) | Generates and exports structured Markdown snapshot reports. |
 | [`stats_collector.py`](file:///D:/git/len/stats_collector.py) | Aggregates project statistics (file counts, lines of code, extensions, coverage). |
 | [`pyproject.toml`](file:///D:/git/len/pyproject.toml) | Modern Python package configuration and console script entry point definition (`len`). |
 | [`setup.py`](file:///D:/git/len/setup.py) | Standard setuptools configuration for backward-compatible packaging. |

@@ -15,7 +15,6 @@ setup(
         "clipboard",
         "directory_scanner",
         "file_utils",
-        "report_generator",
         "stats_collector",
         "__main__"
     ],
