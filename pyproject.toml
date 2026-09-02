@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "projectlens"
+version = "2.0.0"
+authors = [
+  { name = "Mohammed Boure" },
+]
+description = "Fast, clean directory tree visualizer, depth controller, customizable blocklist manager, and stats analyzer for Windows, Linux, and macOS."
+readme = "README.md"
+requires-python = ">=3.7"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+len = "main:main"
+projectlens = "main:main"
+
+[tool.setuptools]
+py-modules = [
+    "main",
+    "cli",
+    "config",
+    "clipboard",
+    "directory_scanner",
+    "file_utils",
+    "report_generator",
+    "stats_collector",
+    "__main__"
+]

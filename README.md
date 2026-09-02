@@ -1,154 +1,165 @@
-# ProjectLens
+# len (ProjectLens)
 
-**ProjectLens** is a Python-based tool designed to analyze the directory structure and collect detailed statistics about files and folders in any software project. It generates Markdown reports summarizing the project structure, file counts, line counts, file sizes, test coverage, and documentation coverage. The tool is flexible, supporting multiple file types (e.g., Python, JavaScript, Java, C++, etc.) and is suitable for a wide range of projects.
+**len (ProjectLens)** is a fast, lightweight, and customizable command-line tool designed to generate clean directory trees, manage persistent file/folder blocklists, control traversal depth, collect detailed code statistics, and quickly copy results to your clipboard for easy sharing.
 
-## Features
+---
 
-- **Directory Scanning**: Displays a hierarchical directory tree, excluding unwanted files/folders (e.g., `.git`, `__pycache__`).
-- **File Statistics**: Collects data on line counts, file sizes, and file types.
-- **Test and Documentation Detection**: Identifies test files (e.g., `test_*.py`) and documented files (e.g., files with docstrings or comments).
-- **Markdown Reports**: Generates structured Markdown reports with directory structure and statistics.
-- **Command-Line Interface (CLI)**: Allows customization of the project path, file extensions, and statistics display via command-line arguments.
-- **Flexible Statistics**: Option to show basic statistics (lines, sizes) or extended statistics (test coverage, documentation, largest files).
-- **Smart Default Path**: When run with `python -m ProjectLens` without arguments, it processes the parent directory of the `ProjectLens` module.
+## 🚀 Key Features
 
-## Installation
+- 🌳 **Directory Tree Generation**: Instant visual hierarchy of any project directory.
+- 🔢 **Customizable Depth**: Limit traversal depth easily (e.g. `len 3`, `len ./src 2`, or `len -d 3`).
+- 🚫 **Persistent Blocklist Management**:
+  - Add blocked files: `len -f [file_name_or_pattern]`
+  - Add blocked folders: `len -F [folder_name_or_pattern]`
+  - Remove blocked files: `len -rf [file_name_or_pattern]`
+  - Remove blocked folders: `len -rF [folder_name_or_pattern]`
+  - List blocked items: `len -l` or `len --list-blocked`
+- 📋 **Copy to Clipboard (`-c`)**: One-flag copy of the generated clean tree output directly to your system clipboard (Windows, macOS, Linux).
+- 📊 **Code & File Statistics (`-s`, `-e`)**: Line counts, file sizes, file types summary, test & documentation coverage.
+- ⚡ **Seamless Windows CMD & PowerShell Support**: Instant execution via `len` command or native script wrappers (`len.cmd`, `len.ps1`).
 
-### Requirements
-- Python 3.6 or higher.
-- No external dependencies (uses standard libraries: `os`, `argparse`, `typing`).
+---
 
-### Steps
-1. Clone the repository or download the project files to a local directory:
-   ```bash
-   git clone https://github.com/your-repo/ProjectLens.git
-   ```
-   or download and extract the ZIP file.
+## 📦 Installation & Setup
 
-2. Navigate to the `ProjectLens` directory:
-   ```bash
-   cd ProjectLens
-   ```
+### Option 1: Quick Install via pip (Recommended for Global `len` Command)
 
-3. Run the tool using Python:
-   ```bash
-   python -m ProjectLens
-   ```
-   **Note**: Always use `python -m ProjectLens` to run the tool, as running `python main.py` directly will result in import errors due to the package structure.
+Run in PowerShell or CMD inside the project directory:
 
-## Usage
-
-Run the tool using the `python -m ProjectLens` command. By default, it processes the parent directory of the `ProjectLens` module. You can customize the behavior with command-line arguments.
-
-### Command-Line Options
 ```bash
-python -m ProjectLens [options]
+pip install -e .
 ```
 
-| Option                   | Description                                                                 |
-|--------------------------|-----------------------------------------------------------------------------|
-| `--path <path>`          | Path to the project directory to analyze (default: parent of ProjectLens).   |
-| `--show-stats`           | Show file statistics (lines, size) (default: True).                          |
-| `--show-extended-stats`  | Show extended statistics (test coverage, documentation, largest files).      |
-| `--save-report`          | Save the report to a Markdown file (default: True).                          |
-| `--extensions <exts>`    | Comma-separated list of file extensions to analyze (e.g., `.py,.js,.java`).  |
+Or run the included one-click installer:
+- **PowerShell**: `.\install.ps1`
+- **CMD**: `install.bat`
 
-### Examples
+Once installed, you can run `len` from anywhere in any terminal!
 
-1. **Analyze the parent directory of ProjectLens**:
-   ```bash
-   python -m ProjectLens
-   ```
-   - Processes the directory containing the `ProjectLens` folder.
-   - Example: If `ProjectLens` is in `~/Desktop/ProjectLens`, it analyzes `~/Desktop/`.
+### Option 2: Run Without Installation
 
-2. **Analyze a specific directory**:
-   ```bash
-   python -m ProjectLens --path /path/to/your/project
-   ```
+- **PowerShell**: `.\len.ps1 [options]`
+- **CMD**: `len.cmd [options]`
+- **Python**: `python main.py [options]` or `python -m len [options]`
 
-3. **Analyze with extended statistics**:
-   ```bash
-   python -m ProjectLens --show-extended-stats
-   ```
-   - Includes test coverage, documentation coverage, and largest files in the output.
+---
 
-4. **Analyze specific file extensions**:
-   ```bash
-   python -m ProjectLens --extensions .py,.js
-   ```
-   - Only processes files with `.py` and `.js` extensions.
+## 💻 Usage & Examples
 
-### Example Output
-For a project in `/home/user/Desktop/` with `ProjectLens` in `/home/user/Desktop/ProjectLens`:
-```plaintext
-/home/user/Desktop/
-Desktop/
-├── OtherProject/
-│   ├── file1.py [100 lines, 1.2KB]
-│   ├── file2.js [50 lines, 0.8KB]
-│       (2 files, 150 lines, 2.0KB)
+### 1. View Directory Tree
+```bash
+# Scan current directory (full depth)
+len
 
-Total folders: 1
-Total files: 2
-Total lines: 150
-Total size: 2.0KB
-
-File types:
-- .py: 1 files (100 lines, 1.2KB)
-- .js: 1 files (50 lines, 0.8KB)
-
-Top 3 largest files:
-- file1.py: 1.2KB
-- file2.js: 0.8KB
-
-Test coverage: 0/2 code files (0.0%)
-Documentation coverage: 0/2 code files (0.0%)
+# Scan a specific directory
+len D:\my-project
+len ./src
 ```
 
-Reports are saved to the `project_snapshots` folder as `YYYY-MM-DD_HHMMSS.md`.
+### 2. Control Depth
+```bash
+# Scan current directory up to depth 3
+len 3
 
-## Configuration
-
-The tool's configuration is defined in `config.py`. Key settings include:
-
-- **search_path**: The default project directory (set to the parent of `ProjectLens` via CLI).
-- **excluded**: List of files/folders to exclude (e.g., `.git`, `.venv`, `__pycache__`).
-- **included_extensions**: File extensions to analyze (e.g., `.py`, `.js`, `.java`, `.cpp`).
-- **show_file_stats**: Enable/disable basic file statistics (default: True).
-- **show_extended_stats**: Enable/disable extended statistics (default: False).
-- **save_to_file**: Save reports to Markdown files (default: True).
-- **snapshot_folder**: Directory for saving reports (default: `project_snapshots`).
-
-You can modify these settings via command-line arguments or by editing `config.py`.
-
-## Project Structure
-
-```plaintext
-ProjectLens/
-├── __main__.py         # Entry point for running the tool
-├── cli.py             # Command-line interface parsing
-├── config.py          # Configuration settings
-├── directory_scanner.py # Directory traversal and tree printing
-├── file_utils.py      # File operations (size, lines, test/doc detection)
-├── main.py            # Main logic for running the tool
-├── report_generator.py # Markdown report generation
-├── stats_collector.py  # Statistics collection and summarization
+# Scan a specific folder up to depth 2
+len ./src 2
+len 2 ./src
+len ./src -d 2
 ```
 
-## Contributing
+### 3. Block Files & Folders
+Blocked files and folders are saved persistently in `~/.lenconfig.json` and are skipped during tree generation.
 
-Contributions are welcome! To contribute:
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature`).
-3. Make your changes and commit (`git commit -m "Add your feature"`).
-4. Push to the branch (`git push origin feature/your-feature`).
-5. Open a pull request.
+```bash
+# Block a file or pattern
+len -f secret.env
+len -f "*.log"
 
-## License
+# Block a folder or pattern
+len -F node_modules
+len -F "temp_*"
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+# Remove a file from the blocklist
+len -rf secret.env
 
-## Contact
+# Remove a folder from the blocklist
+len -rF node_modules
 
-For questions or feedback, please open an issue on the repository or contact the maintainers.
+# View all currently blocked files and folders
+len -l
+```
+
+### 4. Copy Tree to Clipboard (`-c`)
+```bash
+# Copy tree of current directory to clipboard
+len -c
+
+# Copy tree of current directory up to depth 3
+len 3 -c
+
+# Copy tree of a specific directory
+len ./src 2 -c
+```
+
+### 5. File Statistics & Reports
+```bash
+# Show file lines and sizes inline
+len -s
+
+# Show extended stats (test/documentation coverage, top largest files)
+len -s -e
+
+# Save Markdown report to project_snapshots/
+len --save-report
+```
+
+---
+
+## 🛠️ CLI Options Reference
+
+| Option / Flag | Alias | Description |
+| :--- | :--- | :--- |
+| `[PATH]` | | Project directory path (defaults to `.`) |
+| `[DEPTH]` | `-d`, `--depth` | Maximum directory traversal depth (e.g., `1`, `2`, `3`) |
+| `-c` | `--copy` | Copy output tree to system clipboard |
+| `-f <pattern>` | `--add-file` | Add file name or pattern to blocklist |
+| `-F <pattern>` | `--add-folder` | Add folder name or pattern to blocklist |
+| `-rf <pattern>` | `--remove-file` | Remove file name or pattern from blocklist |
+| `-rF <pattern>` | `--remove-folder` | Remove folder name or pattern from blocklist |
+| `-l` | `--list-blocked` | Display current blocklist rules |
+| `-s` | `--show-stats` | Show file lines and sizes inline |
+| `-e` | `--show-extended-stats` | Show extended code statistics |
+| `--save-report` | | Save report as Markdown file in `project_snapshots/` |
+| `-h` | `--help` | Display help and usage manual |
+
+---
+
+## 📁 Project Architecture & Files
+
+This repository is structured modularly to allow easy maintenance, testing, and isolated development:
+
+| File | Purpose |
+| :--- | :--- |
+| [`.gitignore`](file:///D:/git/len/.gitignore) | Git ignore configuration for Python cache, virtual environments, and build artifacts. |
+| [`cli.py`](file:///D:/git/len/cli.py) | Command-line interface argument parser and positional depth/path resolver. |
+| [`clipboard.py`](file:///D:/git/len/clipboard.py) | Cross-platform system clipboard integration (Windows `clip`, macOS `pbcopy`, Linux `xclip`/`wl-copy`). |
+| [`config.py`](file:///D:/git/len/config.py) | Configuration manager with persistent JSON storage (`~/.lenconfig.json`) and pattern matching. |
+| [`directory_scanner.py`](file:///D:/git/len/directory_scanner.py) | Recursive directory traversal, depth limit enforcement, blocklist filtering, and ANSI styling. |
+| [`file_utils.py`](file:///D:/git/len/file_utils.py) | File helper functions for size formatting, line counting, docstrings, and test file detection. |
+| [`main.py`](file:///D:/git/len/main.py) | Main application entry point orchestrating CLI options, scanning, clipboard, and outputs. |
+| [`__main__.py`](file:///D:/git/len/__main__.py) | Module execution entry point enabling `python -m len` / `python -m ProjectLens`. |
+| [`report_generator.py`](file:///D:/git/len/report_generator.py) | Generates and exports structured Markdown snapshot reports. |
+| [`stats_collector.py`](file:///D:/git/len/stats_collector.py) | Aggregates project statistics (file counts, lines of code, extensions, coverage). |
+| [`pyproject.toml`](file:///D:/git/len/pyproject.toml) | Modern Python package configuration and console script entry point definition (`len`). |
+| [`setup.py`](file:///D:/git/len/setup.py) | Standard setuptools configuration for backward-compatible packaging. |
+| [`len.cmd`](file:///D:/git/len/len.cmd) | Native Windows Command Prompt batch launcher wrapper. |
+| [`len.ps1`](file:///D:/git/len/len.ps1) | Native Windows PowerShell script launcher wrapper. |
+| [`install.bat`](file:///D:/git/len/install.bat) | One-click Windows CMD installer script. |
+| [`install.ps1`](file:///D:/git/len/install.ps1) | One-click Windows PowerShell installer script. |
+| [`README.md`](file:///D:/git/len/README.md) | Comprehensive project documentation and directory guide. |
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
